@@ -22,7 +22,7 @@ import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HOST = os.environ.get("TTS_HOST", "0.0.0.0")
-PORT = int(os.environ.get("TTS_PORT", "8808"))
+PORT = int(os.environ.get("PORT") or os.environ.get("TTS_PORT", "8808"))
 TOKEN = os.environ.get("TTS_TOKEN", "")
 MAX_CHARS = 1500
 CACHE_DIR = os.path.join(tempfile.gettempdir(), "cc_tts_cache")
